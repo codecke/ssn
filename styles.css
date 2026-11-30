@@ -239,4 +239,17 @@
 .involved-eligibility{margin-bottom:1rem}
 .involved-eligibility summary{cursor:pointer;font-weight:800}
 .involved-eligibility ul{padding-left:1.2rem;margin:.45rem 0 0}
+.partners-section{position:relative;overflow:hidden;background:linear-gradient(125deg,#073d29,#00552b 70%,#087347);color:#fff;border-radius:20px;margin-top:28px;margin-bottom:28px;padding:70px clamp(28px,6vw,86px)}
+.partners-section:before{content:"";position:absolute;width:430px;height:430px;border:1px solid #ffffff23;border-radius:50%;right:-110px;top:-230px;box-shadow:0 0 0 55px #ffffff08,0 0 0 110px #ffffff06;pointer-events:none}
+.partners-intro{position:relative;display:flex;align-items:end;justify-content:space-between;gap:45px;margin-bottom:38px}
+.partners-intro .eyebrow{color:#a7e9c0;margin-bottom:14px}
+.partners-intro h2{font-size:clamp(36px,4.3vw,62px);margin:0;max-width:620px}
+.partners-intro h2 em{color:var(--yellow);font-style:normal}
+.partners-intro>p{max-width:310px;margin:0 0 5px;color:#d2eadb;font-size:15px}
+.partner-logos{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.partner-card{display:flex;align-items:center;gap:22px;min-height:144px;padding:20px 26px;background:#fff;color:var(--forest);border-radius:12px;box-shadow:0 14px 35px #002a1b25}
+.partner-logo{flex:none;display:grid;place-items:center;width:110px;height:100px;padding:9px;background:#f4f8f2;border-radius:8px}
+.partner-logo img{display:block;width:100%;height:100%;object-fit:contain}
+.partner-card p{font:800 17px/1.3 Manrope,Arial,sans-serif;margin:0;max-width:250px}
+@media(max-width:760px){.partners-section{border-radius:0;margin:0;padding:60px 28px}.partners-intro{display:block}.partners-intro>p{margin-top:18px}.partner-logos{grid-template-columns:1fr}.partner-card{min-height:116px;padding:14px 18px}.partner-logo{width:86px;height:80px}.partner-card p{font-size:15px}}
 .footer-top .footer-social-title{margin:1.25rem 0 .75rem}
