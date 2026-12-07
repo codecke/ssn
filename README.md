@@ -1,15 +1,15 @@
 # Stay Safe Nigeria website
 
-Static, responsive campaign site. Preview with `python3 -m http.server 8765` and open `http://localhost:8765/index.html`.
+Static, responsive campaign site deployed on Vercel. The `vercel.json` routing serves `/getinvolved` from `forms.html`, serves `/news` from `news.html`, and redirects the old `/forms` path to `/getinvolved`. For a plain static preview, run `python3 -m http.server 8765` and open `http://localhost:8765/index.html`; clean URLs require Vercel routing.
 
 ## Content and integrations
 
 Edit `config.js` to publish BOH-approved values:
 
 - `forms.volunteer` and `forms.partner`: existing Google Form fallback URLs until the on-site registration service is enabled. `forms.sponsor` is optional.
-- `donation.paystackUrl`: a BOH-owned Paystack payment page; `bankName`, `accountName`, and `accountNumber`: verified bank transfer details. Neither payment option is shown until configured.
+- `donation.paystackUrl`: a BOH-owned Paystack payment page. Approved bank transfer details can be configured in `donation.accounts` and then appear on Get Involved. The donation panel stays hidden until details are configured.
 - `newsletter.signupUrl`: the existing BOH newsletter subscription page. No email collection happens on this site until it is configured.
-- `news`: approved items with `slug`, `title`, `date` (`YYYY-MM-DD`), `summary`, and `body` (array of paragraphs). These populate the homepage and `news.html`; each item receives a detail URL at `news.html?story=<slug>`.
+- `news`: approved items with `slug`, `title`, `date` (`YYYY-MM-DD`), `summary`, and `body` (array of paragraphs). These populate the homepage and `/news`; each item receives a detail URL at `/news?story=<slug>`.
 - `centres`: only verified participating locations, with their actual services. The centre finder filters by state and service.
 - `contact` and `social`: approved official links.
 
@@ -24,7 +24,7 @@ This workspace has Blue Ozone **Media** code, but no Blue Ozone **Health** websi
 ## Before public launch
 
 1. Connect and test live volunteer and partnership forms using test submissions. Confirm where responses are stored and who receives them.
-2. Verify BOH-owned donation links and bank details; complete a controlled payment-flow test before displaying them.
+2. Confirm with BOH that the bank transfer details may be published, then configure the accounts; complete a controlled payment-flow test before adding an online payment link.
 3. Add approved news content and newsletter signup URL.
 4. Replace pending privacy and terms text with BOH-approved policies before collecting personal data.
 5. Have BOH's clinical team approve cancer information, citations, statistics, and review dates.

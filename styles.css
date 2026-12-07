@@ -253,3 +253,20 @@
 .partner-card p{font:800 17px/1.3 Manrope,Arial,sans-serif;margin:0;max-width:250px}
 @media(max-width:760px){.partners-section{border-radius:0;margin:0;padding:60px 28px}.partners-intro{display:block}.partners-intro>p{margin-top:18px}.partner-logos{grid-template-columns:1fr}.partner-card{min-height:116px;padding:14px 18px}.partner-logo{width:86px;height:80px}.partner-card p{font-size:15px}}
 .footer-top .footer-social-title{margin:1.25rem 0 .75rem}
+
+/* Keep campaign photographs visible while the headline remains readable. */
+.hero::before{background:linear-gradient(90deg,rgba(0,48,29,.87) 0%,rgba(0,48,29,.66) 31%,rgba(0,48,29,.31) 55%,rgba(0,38,23,.05) 100%)}
+.hero-copy{text-shadow:0 2px 14px rgba(0,25,14,.55)}
+@media(max-width:760px){
+  .hero::before{background:linear-gradient(90deg,rgba(0,44,27,.78),rgba(0,44,27,.4)),linear-gradient(0deg,rgba(0,33,20,.46),transparent 68%)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .hero-copy>*{animation:none}
+  .hero h1 em{animation:title-reveal .85s ease-out both}
+  @keyframes title-reveal{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+
+.bank-details dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:16px 0 0}
+.bank-account{padding:14px;background:#f3f8f3;border:1px solid var(--line)}
+.bank-account dt{font-size:12px;font-weight:800;color:var(--forest)}
+.bank-account dd{margin:4px 0 0;font:800 21px Manrope,Arial,sans-serif;letter-spacing:.025em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}

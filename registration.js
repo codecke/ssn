@@ -46,7 +46,7 @@
           <div class="registration-fields">${fields.map((field) => renderField(field, type)).join("")}</div>
         </fieldset>`).join("")}
         <div hidden><label>Leave this blank <input name="websiteConfirmation" tabindex="-1" autocomplete="off"></label></div>
-        <p>Blue Ozone Health uses your answers to review your registration or enquiry and contact you about the programme. <a href="legal.html?type=privacy">Read the privacy policy</a>.</p>
+        <p>Blue Ozone Health uses your answers to review your registration or enquiry and contact you about the programme. <a href="/legal?type=privacy">Read the privacy policy</a>.</p>
         <button class="button green" type="submit">${volunteer ? "Submit volunteer registration" : "Submit partnership enquiry"}</button>
         <p class="registration-status" role="status" tabindex="-1"></p>
       </form>

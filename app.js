@@ -51,7 +51,7 @@ function renderCentres() {
     const service = serviceSelect.value;
     const visible = centres.filter((centre) => (!state || centre.state === state) && (!service || (centre.services || []).includes(service)));
     if (!centres.length) {
-      result.innerHTML = `<div class="empty-state"><span class="empty-icon" aria-hidden="true">⌖</span><h3>Participating centers coming soon...</h3></div>`;
+      result.innerHTML = `<div class="empty-state"><span class="empty-icon" aria-hidden="true">⌖</span><h3>Participating centers coming soon.</h3></div>`;
       return;
     }
     if (!visible.length) {
@@ -74,7 +74,7 @@ function renderGetInvolved() {
   if ($("#form-root")) {
     const legacyType = new URLSearchParams(location.search).get("type");
     const anchor = { volunteer: "volunteer", partner: "partner", sponsor: "support" }[legacyType];
-    if (anchor && !location.hash) location.replace(`forms.html#${anchor}`);
+    if (anchor && !location.hash) location.replace(`/getinvolved#${anchor}`);
   }
   document.querySelectorAll("[data-form-cta]").forEach((target) => {
     const type = target.dataset.formCta;
@@ -89,9 +89,10 @@ function renderDonation() {
   if (!target) return;
   const donation = config.donation || {};
   const paystack = safeHttpUrl(donation.paystackUrl);
-  const hasBank = donation.bankName && donation.accountName && donation.accountNumber;
+  const accounts = Array.isArray(donation.accounts) ? donation.accounts.filter((account) => account.currency && account.number) : [];
+  const hasBank = donation.bankName && donation.accountName && accounts.length;
   target.hidden = !paystack && !hasBank;
-  target.innerHTML = target.hidden ? "" : `<h3>SUPPORT THE MISSION. HELP SAVE LIVES.</h3>${paystack ? `<a class="button green" href="${esc(paystack)}" target="_blank" rel="noopener noreferrer">DONATE ONLINE</a>` : ""}${hasBank ? `<div class="bank-details"><strong>DIRECT BANK TRANSFER</strong><p>${esc(donation.bankName)} · ${esc(donation.accountName)}</p><p class="account-number">${esc(donation.accountNumber)}</p></div>` : ""}`;
+  target.innerHTML = target.hidden ? "" : `<h3>SUPPORT THE MISSION. HELP SAVE LIVES.</h3>${paystack ? `<a class="button green" href="${esc(paystack)}" target="_blank" rel="noopener noreferrer">DONATE ONLINE</a>` : ""}${hasBank ? `<div class="bank-details"><strong>DIRECT BANK TRANSFER</strong><p>${esc(donation.bankName)} · ${esc(donation.accountName)}</p><dl>${accounts.map((account) => `<div class="bank-account"><dt>${esc(account.label || account.currency)} (${esc(account.currency)})</dt><dd>${esc(account.number)}</dd></div>`).join("")}</dl></div>` : ""}`;
 }
 
 function approvedNews() {
@@ -99,7 +100,7 @@ function approvedNews() {
 }
 
 function newsCard(item) {
-  return `<article class="news-card"><time datetime="${esc(item.date)}">${esc(item.date)}</time><h3><a href="news.html?story=${encodeURIComponent(item.slug)}">${esc(item.title)}</a></h3><p>${esc(item.summary)}</p><a class="text-link" href="news.html?story=${encodeURIComponent(item.slug)}">Read update</a></article>`;
+  return `<article class="news-card"><time datetime="${esc(item.date)}">${esc(item.date)}</time><h3><a href="/news?story=${encodeURIComponent(item.slug)}">${esc(item.title)}</a></h3><p>${esc(item.summary)}</p><a class="text-link" href="/news?story=${encodeURIComponent(item.slug)}">Read update</a></article>`;
 }
 
 function renderNews() {
@@ -114,11 +115,11 @@ function renderNews() {
   const slug = new URLSearchParams(location.search).get("story");
   if (!slug) return;
   const story = items.find((item) => item.slug === slug);
-  if (!story) { article.hidden = false; article.innerHTML = '<h2>Update not found</h2><a href="news.html">All updates</a>'; return; }
+  if (!story) { article.hidden = false; article.innerHTML = '<h2>Update not found</h2><a href="/news">All updates</a>'; return; }
   list.hidden = true;
   article.hidden = false;
   document.title = `${story.title} | Stay Safe Nigeria`;
-  article.innerHTML = `<a class="text-link" href="news.html">All updates</a><time datetime="${esc(story.date)}">${esc(story.date)}</time><h2>${esc(story.title)}</h2>${story.body.map((paragraph) => `<p>${esc(paragraph)}</p>`).join("")}`;
+  article.innerHTML = `<a class="text-link" href="/news">All updates</a><time datetime="${esc(story.date)}">${esc(story.date)}</time><h2>${esc(story.title)}</h2>${story.body.map((paragraph) => `<p>${esc(paragraph)}</p>`).join("")}`;
 }
 
 function renderNewsletter() {
@@ -139,7 +140,7 @@ window.addEventListener("hashchange", revealCancerFromHash);
 
 if ($("#detail-root")) {
   const type = new URLSearchParams(location.search).get("type");
-  location.replace(`index.html#${["breast", "cervical", "prostate", "liver"].includes(type) ? type : "cancers"}`);
+  location.replace(`/#${["breast", "cervical", "prostate", "liver"].includes(type) ? type : "cancers"}`);
 }
 
 function renderLegalPage() {
@@ -168,14 +169,14 @@ function renderLegalPage() {
     terms: `<p>Last updated: 22 November 2026.</p>
       <p>This website shares information about Stay Safe Nigeria, a Blue Ozone Health initiative. You may read and share its public pages for lawful, non-commercial information purposes. Do not misuse the website or submit false information through its forms.</p>
       <h2>Registration and participation</h2>
-      <p>Submitting a volunteer or partnership form is an expression of interest. It does not guarantee selection, a role, a placement, funding, a partnership or access to a service. Blue Ozone Health may contact you to discuss the information you submitted. See our <a href="legal.html?type=privacy">Privacy Policy</a> for how form details are handled.</p>
+      <p>Submitting a volunteer or partnership form is an expression of interest. It does not guarantee selection, a role, a placement, funding, a partnership or access to a service. Blue Ozone Health may contact you to discuss the information you submitted. See our <a href="/legal?type=privacy">Privacy Policy</a> for how form details are handled.</p>
       <h2>Health information</h2>
-      <p>Website content is general education and is not a diagnosis or a substitute for professional medical advice. See the <a href="legal.html?type=medical">Medical Disclaimer</a>. If you have a personal health concern, speak with a qualified healthcare professional.</p>
+      <p>Website content is general education and is not a diagnosis or a substitute for professional medical advice. See the <a href="/legal?type=medical">Medical Disclaimer</a>. If you have a personal health concern, speak with a qualified healthcare professional.</p>
       <h2>External websites and changes</h2>
       <p>Links to external websites are provided for convenience; those sites have their own content and policies. We may update website information and these terms. Contact <a href="mailto:info@blueozonehealth.org">info@blueozonehealth.org</a> with questions.</p>`,
     medical: `<p>Information on this website is intended for general educational purposes and does not replace professional medical consultation, diagnosis or treatment. Reading this information does not constitute a clinical diagnosis. Seek advice from a qualified healthcare professional for personal health concerns.</p>`,
   };
-  root.innerHTML = `<section class="detail-hero"><div class="detail-wrap"><a class="back-link" href="index.html">Home</a><p class="eyebrow light">Website information</p><h1>${title}</h1></div></section><section class="detail-main"><div class="detail-wrap legal-copy">${content[type]}</div></section>`;
+  root.innerHTML = `<section class="detail-hero"><div class="detail-wrap"><a class="back-link" href="/">Home</a><p class="eyebrow light">Website information</p><h1>${title}</h1></div></section><section class="detail-main"><div class="detail-wrap legal-copy">${content[type]}</div></section>`;
 }
 
 renderContact();
