@@ -7,7 +7,7 @@ Static, responsive campaign site deployed on Vercel. The `vercel.json` routing s
 Edit `config.js` to publish BOH-approved values:
 
 - `forms.volunteer` and `forms.partner`: existing Google Form fallback URLs until the on-site registration service is enabled. `forms.sponsor` is optional.
-- `donation.paystackUrl`: a BOH-owned Paystack payment page. Approved bank transfer details can be configured in `donation.accounts` and then appear on Get Involved. The donation panel stays hidden until details are configured.
+- `donation.paystackUrl`: a BOH-owned Paystack payment page. The owner-supplied UBA Naira, USD and GBP transfer accounts are configured in `donation.accounts` and displayed on Get Involved.
 - `newsletter.signupUrl`: the existing BOH newsletter subscription page. No email collection happens on this site until it is configured.
 - `news`: approved items with `slug`, `title`, `date` (`YYYY-MM-DD`), `summary`, and `body` (array of paragraphs). These populate the homepage and `/news`; each item receives a detail URL at `/news?story=<slug>`.
 - `centres`: only verified participating locations, with their actual services. The centre finder filters by state and service.
@@ -24,7 +24,7 @@ This workspace has Blue Ozone **Media** code, but no Blue Ozone **Health** websi
 ## Before public launch
 
 1. Connect and test live volunteer and partnership forms using test submissions. Confirm where responses are stored and who receives them.
-2. Confirm with BOH that the bank transfer details may be published, then configure the accounts; complete a controlled payment-flow test before adding an online payment link.
+2. Complete a controlled payment-flow test before adding an online payment link.
 3. Add approved news content and newsletter signup URL.
 4. Replace pending privacy and terms text with BOH-approved policies before collecting personal data.
 5. Have BOH's clinical team approve cancer information, citations, statistics, and review dates.

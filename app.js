@@ -92,7 +92,7 @@ function renderDonation() {
   const accounts = Array.isArray(donation.accounts) ? donation.accounts.filter((account) => account.currency && account.number) : [];
   const hasBank = donation.bankName && donation.accountName && accounts.length;
   target.hidden = !paystack && !hasBank;
-  target.innerHTML = target.hidden ? "" : `<h3>SUPPORT THE MISSION. HELP SAVE LIVES.</h3>${paystack ? `<a class="button green" href="${esc(paystack)}" target="_blank" rel="noopener noreferrer">DONATE ONLINE</a>` : ""}${hasBank ? `<div class="bank-details"><strong>DIRECT BANK TRANSFER</strong><p>${esc(donation.bankName)} · ${esc(donation.accountName)}</p><dl>${accounts.map((account) => `<div class="bank-account"><dt>${esc(account.label || account.currency)} (${esc(account.currency)})</dt><dd>${esc(account.number)}</dd></div>`).join("")}</dl></div>` : ""}`;
+  target.innerHTML = target.hidden ? "" : `<h3>SUPPORT THE MISSION. HELP SAVE LIVES.</h3>${paystack ? `<a class="button green" href="${esc(paystack)}" target="_blank" rel="noopener noreferrer">DONATE ONLINE</a>` : ""}${hasBank ? `<div class="bank-details"><strong>DIRECT BANK TRANSFER</strong><p><strong>${esc(donation.accountName)}</strong><br>${esc(donation.bankName)}</p><dl>${accounts.map((account) => `<div class="bank-account"><dt>${esc(account.label || account.currency)}</dt><dd>${esc(account.number)}</dd></div>`).join("")}</dl></div>` : ""}`;
 }
 
 function approvedNews() {
